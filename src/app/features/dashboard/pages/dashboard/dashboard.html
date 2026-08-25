@@ -1,0 +1,119 @@
+<section class="dashboard">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Plataforma WRF</p>
+      <h2>Panel de pronóstico agrícola</h2>
+      <p class="description">
+        Consulta variables meteorológicas,
+        indicadores y riesgos agrícolas.
+      </p>
+    </div>
+
+    @if (!cargando() && regiones().length) {
+      <label class="region-selector">
+        <span>Región</span>
+
+        <select
+          [value]="regionSeleccionada()?.id ?? ''"
+          (change)="seleccionarRegion($event)"
+        >
+          @for (
+            region of regiones();
+            track region.id
+          ) {
+            <option
+              [value]="region.id"
+              [disabled]="!region.disponible"
+            >
+              {{ region.nombre }}
+            </option>
+          }
+        </select>
+      </label>
+    }
+  </div>
+
+  @if (cargando()) {
+    <div class="message-card">
+      Consultando regiones disponibles…
+    </div>
+  } @else if (error()) {
+    <div class="message-card error">
+      {{ error() }}
+    </div>
+  } @else if (regionSeleccionada(); as region) {
+    <div class="summary-grid">
+      <article class="summary-card">
+        <span class="summary-label">
+          Región seleccionada
+        </span>
+        <strong>{{ region.nombre }}</strong>
+        <small>{{ region.tipo }}</small>
+      </article>
+
+      <article class="summary-card">
+        <span class="summary-label">
+          Última corrida
+        </span>
+        <strong>
+          {{ region.ultima_corrida ?? 'Sin datos' }}
+        </strong>
+        <small>
+          {{ region.cantidad_corridas }}
+          corrida(s) disponible(s)
+        </small>
+      </article>
+
+      <article class="summary-card">
+        <span class="summary-label">
+          Zona horaria
+        </span>
+        <strong>{{ region.zona_horaria }}</strong>
+        <small>Hora local de visualización</small>
+      </article>
+
+      <article class="summary-card">
+        <span class="summary-label">
+          Estado
+        </span>
+        <strong class="available">
+          Disponible
+        </strong>
+        <small>Datos WRF procesados</small>
+      </article>
+    </div>
+
+    <div class="workspace">
+      <aside class="panel controls">
+        <h3>Controles</h3>
+        <p>
+          Aquí agregaremos corrida, variable,
+          cultivo y día del pronóstico.
+        </p>
+      </aside>
+
+      <section class="map-placeholder">
+        <div>
+          <span class="map-icon">+</span>
+          <h3>Mapa meteorológico</h3>
+          <p>
+            La conexión con Leaflet se agregará
+            en el siguiente paso.
+          </p>
+        </div>
+      </section>
+
+      <aside class="panel analysis">
+        <h3>Análisis</h3>
+        <p>
+          Aquí aparecerán estadísticas,
+          riesgo y series temporales.
+        </p>
+      </aside>
+    </div>
+  } @else {
+    <div class="message-card">
+      No existen regiones disponibles.
+    </div>
+  }
+</section>

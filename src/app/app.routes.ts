@@ -1,3 +1,17 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+import {
+  Dashboard,
+} from './features/dashboard/pages/dashboard/dashboard';
+
+export const routes: Routes = [
+  {
+    path: '',
+    component: Dashboard,
+    title: 'Pronóstico agrícola WRF',
+  },
+  {
+    path: '**',
+    redirectTo: '',
+  },
+];

@@ -1,0 +1,14 @@
+{
+  "/api/**": {
+    "target": "http://10.20.55.232:8020",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/health": {
+    "target": "http://10.20.55.232:8020",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}
